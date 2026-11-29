@@ -1678,25 +1678,8 @@ function drawHead(d,white,t,fc){
   if(d.hair==='horns'){poly([[-12,-8],[-25,-27],[-13,-20],[-7,-10]],hc);poly([[12,-8],[25,-27],[13,-20],[7,-10]],hc)}
   if(d.hair==='flip')poly([[-13,-5],[-11,-19],[-2,-27],[9,-24],[14,-13],[12,-5],[4,-15],[-5,-12]],hc);
   if(d.hair==='side')poly([[-13,-5],[-13,-18],[-4,-23],[8,-22],[14,-11],[12,-5]],hc);
-  // skull shape: wide cranium tapering to a chin, so faces read as faces
-  const headShape=()=>{ctx.beginPath();ctx.moveTo(-12.4,-3);ctx.bezierCurveTo(-12.4,-11.2,-7,-15.4,0,-15.4);
-    ctx.bezierCurveTo(7,-15.4,12.4,-11.2,12.4,-3);ctx.bezierCurveTo(12.4,4.8,7.2,12.8,0,13);
-    ctx.bezierCurveTo(-7.2,12.8,-12.4,4.8,-12.4,-3);ctx.closePath()};
-  headShape();
-  if(white){ctx.fillStyle='#fff';ctx.fill();ctx.stroke()}
-  else{const skinHd=d.bare&&d.hair!=='horns';ctx.lineWidth=2.5;ctx.strokeStyle=skinHd?shade(d.mask,.45):OUT;
-    const hg=ctx.createLinearGradient(-8*fcm,-14,-6*fcm,14);hg.addColorStop(0,shade(d.mask,1.09));hg.addColorStop(.55,d.mask);hg.addColorStop(1,shade(d.mask,.88));
-    ctx.fillStyle=hg;ctx.fill();ctx.stroke();
-    if(d.hair==='flip'){ // swept fringe over the forehead so the hairline reads
-      ctx.fillStyle=hc;ctx.beginPath();ctx.moveTo(-11.2,-6);ctx.quadraticCurveTo(-6.4,-13.6,3.6,-13.4);
-      ctx.quadraticCurveTo(11.2,-12.8,11.8,-5.6);ctx.quadraticCurveTo(6,-9.4,-1,-8.4);
-      ctx.quadraticCurveTo(-7,-7.6,-11.2,-6);ctx.fill()}
-    if(skinHd){ // ears
-      ctx.fillStyle=shade(d.mask,.86);ctx.beginPath();ctx.ellipse(-12.4,.6,2.2,3.2,-.15,0,7);ctx.ellipse(12.4,.6,2.2,3.2,.15,0,7);ctx.fill();ctx.stroke()}
-    // volume: light from upper left, shadow at the jaw, painted under the features
-    ctx.save();headShape();ctx.clip();
-    const hv=ctx.createRadialGradient(-4.5*fcm,-7.5,1,0,0,15);hv.addColorStop(0,'rgba(255,255,255,.20)');hv.addColorStop(.55,'rgba(255,255,255,0)');hv.addColorStop(1,'rgba(0,0,0,.26)');
-    ctx.fillStyle=hv;ctx.beginPath();ctx.arc(0,0,14,0,7);ctx.fill();ctx.restore()}
+  // round head: the original clean silhouette
+  ctx.fillStyle=white?'#fff':d.mask;ctx.beginPath();ctx.arc(0,0,14,0,7);ctx.fill();ctx.stroke();
   if(d.hair==='helm'){poly([[-14,-4],[-6,-22],[8,-18],[14,-6]],hc);ctx.fillStyle=white?'#fff':d.mainD;ctx.fillRect(4,4,10,8);ctx.strokeRect(4,4,10,8)}
   if(d.hair==='tail'&&!white){poly([[-6,-13],[-3,-22],[0,-13]],d.accent);poly([[1,-13],[5,-24],[7,-12]],d.accent)}
   if(d.bare){
@@ -1708,32 +1691,31 @@ function drawHead(d,white,t,fc){
         ctx.beginPath();ctx.moveTo(.4,-13.2);ctx.lineTo(5,-8.4);ctx.lineTo(1.2,-7);ctx.lineTo(6.2,-1.4);ctx.stroke();
         ctx.strokeStyle='rgba(0,0,0,.8)';ctx.lineWidth=1.7;ctx.beginPath();ctx.moveTo(-8.4,6.6);ctx.quadraticCurveTo(0,9.8,8.4,6.6);ctx.stroke();
         ctx.restore()}
+    }else if(!white&&d.id==='mark'){
+      // MARK GRAYSON: warm skin, swept hair, level brows, almond eyes, soft nose and mouth
+      const skin=d.mask,line=shade(skin,.36),lip=shade(skin,.62);
+      ctx.fillStyle=hc;ctx.beginPath();ctx.moveTo(-12,-3.4);ctx.quadraticCurveTo(-9.2,-12.6,-.8,-13.2);
+      ctx.quadraticCurveTo(9.8,-13.6,12.6,-4.2);ctx.quadraticCurveTo(6.6,-8.8,-.6,-7.4);
+      ctx.quadraticCurveTo(-7.4,-6.4,-12,-3.4);ctx.fill();
+      for(const sx of[-1,1]){ctx.fillStyle=hc;ctx.beginPath();ctx.moveTo(sx*2.4,-6.9);ctx.quadraticCurveTo(sx*5.6,-7.9,sx*8.8,-6.5);
+        ctx.quadraticCurveTo(sx*5.8,-6.9,sx*2.6,-5.9);ctx.closePath();ctx.fill()}
+      for(const sx of[-1,1]){const ex=sx*5.2;
+        ctx.fillStyle='#fbf6ee';ctx.beginPath();ctx.ellipse(ex,-3.5,2.6,1.7,0,0,7);ctx.fill();
+        ctx.fillStyle='#4a3a2a';ctx.beginPath();ctx.arc(ex+sx*.55,-3.5,1.25,0,7);ctx.fill();
+        ctx.fillStyle='#12100c';ctx.beginPath();ctx.arc(ex+sx*.55,-3.5,.62,0,7);ctx.fill();
+        ctx.fillStyle='rgba(255,255,255,.9)';ctx.beginPath();ctx.arc(ex+sx*.55+.55,-4.1,.38,0,7);ctx.fill();
+        ctx.strokeStyle=line;ctx.lineWidth=.95;ctx.beginPath();ctx.ellipse(ex,-3.5,2.6,1.7,0,Math.PI*1.03,Math.PI*1.97);ctx.stroke()}
+      ctx.strokeStyle=shade(skin,.74);ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(.7,-1.2);ctx.quadraticCurveTo(.1,1.5,.7,2.6);ctx.stroke();
+      ctx.fillStyle='rgba(120,70,40,.10)';ctx.beginPath();ctx.ellipse(.6,2.6,1.5,.65,0,0,7);ctx.fill();
+      const my=6.4;
+      ctx.strokeStyle=line;ctx.lineWidth=1.05;ctx.beginPath();ctx.moveTo(-2.9,my);ctx.quadraticCurveTo(0,my+1.2,2.9,my);ctx.stroke();
+      ctx.fillStyle=lip;ctx.beginPath();ctx.moveTo(-2.4,my+.85);ctx.quadraticCurveTo(0,my+2.4,2.4,my+.85);ctx.quadraticCurveTo(0,my+1.6,-2.4,my+.85);ctx.fill();
+      ctx.fillStyle='rgba(0,0,0,.06)';ctx.beginPath();ctx.ellipse(-8.8,2.6,2,3,.3,0,7);ctx.fill();
     }else if(!white){
-      const skin=d.mask,dark=shade(skin,.46),line=shade(skin,.34),lip=shade(skin,.62);
-      const ex=d.id==='hulk'?4.9:5.3;
-      // brow ridge shadow
-      ctx.fillStyle='rgba(40,14,30,.10)';ctx.beginPath();ctx.ellipse(0,-5.6,9,2.6,0,0,7);ctx.fill();
-      for(const sx of[-1,1]){
-        // eye white with a lid line: that is what stops it looking googly
-        ctx.fillStyle='#f7f0e7';ctx.beginPath();ctx.ellipse(sx*ex,-3.6,2.7,1.95,0,0,7);ctx.fill();
-        ctx.fillStyle='#3b3042';ctx.beginPath();ctx.arc(sx*ex+sx*.35,-3.5,1.3,0,7);ctx.fill();
-        ctx.fillStyle='#0d0a14';ctx.beginPath();ctx.arc(sx*ex+sx*.35,-3.5,.62,0,7);ctx.fill();
-        ctx.fillStyle='rgba(255,255,255,.85)';ctx.beginPath();ctx.arc(sx*ex+sx*.9,-4.3,.42,0,7);ctx.fill();
-        ctx.strokeStyle=dark;ctx.lineWidth=.9;ctx.beginPath();ctx.ellipse(sx*ex,-3.6,2.7,1.95,0,Math.PI*1.02,Math.PI*1.98);ctx.stroke();
-        // tapered brow, angled inward for a determined look
-        ctx.fillStyle=hc;ctx.beginPath();ctx.moveTo(sx*3.1,-7.4);ctx.quadraticCurveTo(sx*6.4,-8.6,sx*9.4,-7.2);
-        ctx.quadraticCurveTo(sx*6.4,-7.4,sx*3.3,-6.6);ctx.closePath();ctx.fill()}
-      // nose: bridge shadow, tip, nostril
-      ctx.strokeStyle=dark;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(1.5,-1.6);ctx.quadraticCurveTo(.5,1.6,.9,2.9);ctx.quadraticCurveTo(1.9,3.4,2.5,3.1);ctx.stroke();
-      ctx.fillStyle='rgba(60,20,30,.16)';ctx.beginPath();ctx.ellipse(.9,3.1,1.5,.7,0,0,7);ctx.fill();
-      // moustache for the older heroes, then lips
-      if(d.hair==='side'){ctx.fillStyle=hc;ctx.beginPath();ctx.moveTo(-4.6,3.9);ctx.quadraticCurveTo(0,2.6,4.6,3.9);ctx.quadraticCurveTo(5.4,6,2.5,5.9);ctx.quadraticCurveTo(0,4.9,-2.5,5.9);ctx.quadraticCurveTo(-5.4,6,-4.6,3.9);ctx.fill()}
-      const my=d.hair==='side'?8:7.1;
-      ctx.fillStyle=lip;ctx.beginPath();ctx.moveTo(-3.2,my);ctx.quadraticCurveTo(0,my+1.9,3.2,my);ctx.quadraticCurveTo(0,my+3.1,-3.2,my);ctx.closePath();ctx.fill();
-      ctx.strokeStyle=line;ctx.lineWidth=.9;ctx.beginPath();ctx.moveTo(-3.2,my);ctx.quadraticCurveTo(0,my+1.5,3.2,my);ctx.stroke();
-      // cheek + jaw shading keeps the head round
-      ctx.fillStyle='rgba(0,0,0,.06)';ctx.beginPath();ctx.ellipse(-8.6,2.4,2.1,3.2,.3,0,7);ctx.fill();
-      ctx.fillStyle='rgba(255,255,255,.10)';ctx.beginPath();ctx.ellipse(-3.4,-9,3.6,1.7,0,0,7);ctx.fill()}
+      // the original face: round head, dark eyes, strong brows, moustache for the veterans
+      ctx.fillStyle='#0a0814';ctx.beginPath();ctx.ellipse(-5,-2,2.6,3,0,0,7);ctx.ellipse(5,-2,2.6,3,0,0,7);ctx.fill();
+      ctx.beginPath();ctx.moveTo(-10,-8);ctx.lineTo(-2,-6.5);ctx.moveTo(2,-6.5);ctx.lineTo(10,-8);ctx.stroke();
+      if(d.hair==='side'){ctx.fillStyle=hc;ctx.beginPath();ctx.moveTo(-7,6);ctx.quadraticCurveTo(0,3,7,6);ctx.quadraticCurveTo(9,10,5,10);ctx.quadraticCurveTo(0,8,-5,10);ctx.quadraticCurveTo(-9,10,-7,6);ctx.fill();ctx.stroke()}}
   }else{
   ctx.fillStyle=white?'#fff':d.accent;ctx.shadowColor=d.accent;ctx.shadowBlur=white?0:8;ctx.beginPath();ctx.moveTo(1,-5);ctx.lineTo(14,-4);ctx.lineTo(13,1);ctx.lineTo(2,1);ctx.closePath();ctx.fill();ctx.shadowBlur=0;}
 }
