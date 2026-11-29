@@ -118,18 +118,18 @@ const ROSTER=[
   speed:3.6,jump:15.8,hp:118,power:1.2,scale:1.1,bulk:1.34,special:{name:'Slag Lob',type:'slag'},super:{name:'Anvil Drop',type:'meteor'},finisher:'Hammerfall'},
  {id:'oracle',name:'ORACLE',title:'Voice of the Void',suit:'#1f1d44',mask:'#0f0d26',main:'#b39cff',accent:'#ffd76a',cape:'#2b2660',emblem:'eye',hair:'veil',hairC:'#d9ccff',
   speed:4.3,jump:17.4,hp:96,power:1.04,scale:0.99,bulk:0.95,special:{name:'Rune Seal',type:'rune'},super:{name:'Eclipse',type:'nova'},finisher:'Foretold End'},
- {id:'hulk',name:'HULK',title:'Gamma Colossus',suit:'#4f9e33',mask:'#4f9e33',main:'#6a2f8f',accent:'#c8f06a',cape:null,emblem:'none',hair:'mane',hairC:'#141414',bare:true,shorts:'#6a2f8f',chest:'#3f7f28',
-  speed:4.2,jump:16.6,hp:130,power:1.35,scale:1.16,bulk:1.32,special:{name:'Rubble Toss',type:'rock'},super:{name:'Seismic Slam',type:'eruption'},finisher:'Gamma Quake'},
- {id:'blackflash',name:'BLACK FLASH',title:'Death at Full Speed',suit:'#111116',mask:'#15151c',main:'#e01b10',accent:'#ff3b2a',cape:'#0d0d12',emblem:'disc',hair:'horns',hairC:'#e01b10',bare:true,chest:null,bolts:true,
+ {id:'hulk',name:'HULK',title:'Gamma Colossus',suit:'#4f9e33',mask:'#4f9e33',main:'#6a2f8f',accent:'#c8f06a',cape:null,emblem:'none',hair:'mane',hairC:'#141414',bare:true,shorts:'#6a2f8f',chest:'#3f7f28',arms:'#4f9e33',
+  speed:4.0,jump:15.6,hp:145,power:1.42,scale:1.34,bulk:1.46,special:{name:'Rubble Toss',type:'rock'},super:{name:'Seismic Slam',type:'eruption'},finisher:'Gamma Quake'},
+ {id:'blackflash',name:'BLACK FLASH',title:'Death at Full Speed',suit:'#111116',mask:'#15151c',main:'#e01b10',accent:'#ff3b2a',cape:'#0d0d12',emblem:'disc',hair:'horns',hairC:'#e01b10',bare:true,chest:null,bolts:true,arms:'#111116',
   speed:5.5,jump:18.6,hp:88,power:0.98,scale:1.02,bulk:1,special:{name:'Static Slash',type:'spark'},super:{name:'Black Rush',type:'dash'},finisher:'Last Light'},
- {id:'mark',name:'MARK GRAYSON',title:'Skyborne Heir',suit:'#2f5fd0',mask:'#f2c28c',main:'#f5c518',accent:'#f5c518',cape:null,emblem:'none',hair:'flip',hairC:'#1b1b1b',bare:true,chest:'#f5c518',ct0:.74,gloves:'#f5c518',boots:'#f5c518',
+ {id:'mark',name:'MARK GRAYSON',title:'Skyborne Heir',suit:'#2f5fd0',mask:'#f2c28c',main:'#f5c518',accent:'#f5c518',cape:null,emblem:'none',hair:'flip',hairC:'#1b1b1b',bare:true,chest:'#f5c518',arms:'#2f5fd0',ct0:.74,gloves:'#f5c518',boots:'#f5c518',
   speed:5,jump:19,hp:98,power:1.02,scale:0.97,bulk:0.97,special:{name:'Sky Jab',type:'streak'},super:{name:'Meteor Dive',type:'dive'},finisher:'Altitude Zero'},
- {id:'omni',name:'OMNI-MAN',title:'Scarlet Patriarch',suit:'#c0392b',mask:'#ebb89a',main:'#efeee8',accent:'#efeee8',cape:'#e9e7df',emblem:'none',hair:'side',hairC:'#1a1a1a',bare:true,chest:'#efeee8',
+ {id:'omni',name:'OMNI-MAN',title:'Scarlet Patriarch',suit:'#c0392b',mask:'#ebb89a',main:'#efeee8',accent:'#efeee8',cape:'#e9e7df',emblem:'none',hair:'side',hairC:'#1a1a1a',bare:true,chest:'#efeee8',arms:'#ebb89a',
   speed:4.5,jump:17.7,hp:116,power:1.2,scale:1.07,bulk:1.16,special:{name:'Cape Wave',type:'scarlet'},super:{name:'Meteor Fall',type:'meteor'},finisher:'Final Verdict'},
 
  {id:'vesper',name:'VESPER',title:'The Dusk Vigilante',suit:'#1b1432',mask:'#120d24',main:'#b06bff',accent:'#ff4fd8',cape:'#2a1f4d',emblem:'ring',hair:'hood',hairC:'#241a44',
   speed:4.9,jump:17.8,hp:96,power:1.04,scale:.99,bulk:.96,special:{name:'Dusk Shroud',type:'shade'},super:{name:'Twilight Rush',type:'rush'},finisher:'Blackout'},
- {id:'jackal',name:'JACKAL',title:'King of the Back Alleys',suit:'#3d3223',mask:'#b5763f',main:'#ffb03a',accent:'#7fd7ff',cape:null,emblem:'claw',hair:'crest',hairC:'#141414',bare:true,shorts:'#2f2a20',
+ {id:'jackal',name:'JACKAL',title:'King of the Back Alleys',suit:'#3d3223',mask:'#b5763f',main:'#ffb03a',accent:'#7fd7ff',cape:null,emblem:'claw',hair:'crest',hairC:'#141414',bare:true,shorts:'#2f2a20',arms:'#b5763f',
   speed:4.6,jump:16.8,hp:112,power:1.18,scale:1.04,bulk:1.12,special:{name:'Pipe Toss',type:'pipe'},super:{name:'Riot Charge',type:'dash'},finisher:'Concrete Verdict'},
  {id:'seraph',name:'SERAPH',title:'Warden of the Dawn',suit:'#e9e4f6',mask:'#f7e2c0',main:'#ffd76a',accent:'#fff2c2',cape:'#fff8e0',emblem:'sun',hair:'halo',hairC:'#ffe9a8',
   speed:4.7,jump:19.2,hp:100,power:1.1,scale:1.02,bulk:1,special:{name:'Dawn Lance',type:'lance'},super:{name:'Judgment',type:'beam'},finisher:'Ascension'},
@@ -1576,15 +1576,30 @@ function drawFighter(f,opt){
   if(P.rotFeet){ctx.translate(x,y-10*s*Math.abs(Math.sin(P.rotFeet)));ctx.rotate(P.rotFeet);ctx.translate(-x,-y)}
   if(P.rot){ctx.translate(hip.x,hip.y-20*s);ctx.rotate(P.rot);ctx.translate(-hip.x,-hip.y+20*s)}
   ctx.lineCap='round';ctx.lineJoin='round';
-  // tube shading: light from upper-left, core colour in the middle, shadow on the far edge
-  const tube=(p0,p1,col,w)=>{const gx=p1.x-p0.x,gy=p1.y-p0.y,L=Math.hypot(gx,gy)||1,nx=-gy/L,ny=gx/L;
-    const g=ctx.createLinearGradient(p1.x+nx*w,p1.y+ny*w,p1.x-nx*w,p1.y-ny*w);
-    g.addColorStop(0,white?col:shade(col,1.35));g.addColorStop(.4,white?col:shade(col,1.02));g.addColorStop(1,white?col:shade(col,.55));return g};
-  const limb=(a,b,c,w,col)=>{ctx.strokeStyle=OUT;ctx.lineWidth=w+5;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.lineTo(c.x,c.y);ctx.stroke();
-    ctx.strokeStyle=white?col:tube(a,c,col,w);ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.lineTo(c.x,c.y);ctx.stroke()};
-  const dot=(p,r,col)=>{ctx.fillStyle=col;ctx.strokeStyle=OUT;ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(p.x,p.y,r,0,7);ctx.fill();ctx.stroke()};
-  const boot=(knee,foot,sa,col)=>{const toe=pt(foot,sa+1.45,10*s);ctx.strokeStyle=OUT;ctx.lineWidth=12*s*bk+5;ctx.beginPath();ctx.moveTo(foot.x,foot.y);ctx.lineTo(toe.x,toe.y);ctx.stroke();
-    ctx.strokeStyle=white?col:tube(foot,toe,col,12*s*bk);ctx.lineWidth=12*s*bk;ctx.beginPath();ctx.moveTo(foot.x,foot.y);ctx.lineTo(toe.x,toe.y);ctx.stroke()};
+  // bare-armed heroes keep their skin colour on the arms
+  const armCol=white?'#ffffff':(d.arms||d.suit),legCol=C('suit');
+  const lit=c=>white?c:shade(c,1.34),mid=c=>white?c:shade(c,1.02),dim=c=>white?c:shade(c,.56);
+  const tubeG=(a,b,ra,rb,col)=>{const ang=Math.atan2(b.y-a.y,b.x-a.x),nx=Math.cos(ang+Math.PI/2),ny=Math.sin(ang+Math.PI/2);
+    const g=ctx.createLinearGradient(a.x+nx*ra,a.y+ny*ra,a.x-nx*rb,a.y-ny*rb);
+    g.addColorStop(0,lit(col));g.addColorStop(.42,mid(col));g.addColorStop(1,dim(col));return g};
+  // a tapered round-capped tube: two end discs joined by their common tangents
+  const segPath=(a,b,ra,rb,k)=>{const ang=Math.atan2(b.y-a.y,b.x-a.x),nx=Math.cos(ang+Math.PI/2),ny=Math.sin(ang+Math.PI/2);
+    ctx.beginPath();ctx.arc(a.x,a.y,ra+k,0,7);ctx.moveTo(b.x+rb+k,b.y);ctx.arc(b.x,b.y,rb+k,0,7);
+    ctx.moveTo(a.x+nx*(ra+k),a.y+ny*(ra+k));ctx.lineTo(b.x+nx*(rb+k),b.y+ny*(rb+k));
+    ctx.lineTo(b.x-nx*(rb+k),b.y-ny*(rb+k));ctx.lineTo(a.x-nx*(ra+k),a.y-ny*(ra+k));ctx.closePath()};
+  const limb=(a,b,c,ra,rm,rb,col)=>{ctx.fillStyle=OUT;segPath(a,b,ra,rm,2.2);ctx.fill();segPath(b,c,rm,rb,2.2);ctx.fill();
+    ctx.fillStyle=tubeG(a,b,ra,rm,col);segPath(a,b,ra,rm,0);ctx.fill();
+    ctx.fillStyle=tubeG(b,c,rm,rb,col);segPath(b,c,rm,rb,0);ctx.fill();
+    ctx.fillStyle=col;ctx.beginPath();ctx.arc(b.x,b.y,rm*.96,0,7);ctx.fill()};
+  const boot=(foot,sa,col)=>{const toe=pt(foot,sa+1.45,10*s),r1=7.4*s*bk,r2=5.6*s*bk;
+    ctx.fillStyle=OUT;segPath(foot,toe,r1,r2,2.2);ctx.fill();
+    ctx.fillStyle=tubeG(foot,toe,r1,r2,col);segPath(foot,toe,r1,r2,0);ctx.fill();
+    if(!white){ctx.strokeStyle='rgba(0,0,0,.3)';ctx.lineWidth=1.8*s;ctx.beginPath();
+      ctx.moveTo(lerp(foot.x,toe.x,.1),lerp(foot.y,toe.y,.1)+r1*.72);ctx.lineTo(lerp(foot.x,toe.x,.88),lerp(foot.y,toe.y,.88)+r2*.72);ctx.stroke()}};
+  const fist=(p,r,col)=>{ctx.fillStyle=col;ctx.strokeStyle=OUT;ctx.lineWidth=2.4;ctx.beginPath();
+    ctx.ellipse(p.x,p.y,r*1.06,r*.94,.2*fc,0,7);ctx.fill();ctx.stroke();
+    if(!white){ctx.strokeStyle='rgba(0,0,0,.24)';ctx.lineWidth=1.4;ctx.beginPath();
+      ctx.moveTo(p.x-r*.5,p.y-r*.22);ctx.quadraticCurveTo(p.x,p.y-r*.58,p.x+r*.5,p.y-r*.22);ctx.stroke()}};
   // cape
   if(d.cape){const flow=Math.min(1.6,Math.abs(f.vx)*.25+(f.onGround?0:.6)),w=Math.sin(f.anim*.15)*5;
     const t1={x:sh.x-fc*(26+w+flow*22)*s,y:hip.y+(24-flow*10)*s},t2={x:sh.x-fc*(8+flow*14)*s,y:hip.y+(30-flow*8)*s};
@@ -1592,16 +1607,33 @@ function drawFighter(f,opt){
     cg2.addColorStop(0,white?'#fff':shade(d.cape,1.16));cg2.addColorStop(.55,white?'#fff':shade(d.cape,.86));cg2.addColorStop(1,white?'#fff':shade(d.cape,.55));
     ctx.fillStyle=white?'#fff':cg2;ctx.strokeStyle=OUT;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(sh.x+fc*4*s,sh.y-2*s);
     ctx.quadraticCurveTo(sh.x-fc*(20+flow*10)*s,lerp(sh.y,t1.y,.4),t1.x,t1.y);ctx.lineTo(t2.x,t2.y);ctx.quadraticCurveTo(sh.x-fc*2*s,lerp(sh.y,t2.y,.5),sh.x+fc*2*s,sh.y+4*s);ctx.closePath();ctx.fill();ctx.stroke()}
-  // back arm & legs
-  const bE=pt(sh,P.bUA,UA),bH=pt(bE,P.bFA,FA);limb(sh,bE,bH,10*s*bk,white?'#fff':d.suitD);dot(bH,7*s*bk,white?'#fff':d.mainD);
-  const bK=pt(hip,P.bTh,TH),bF=pt(bK,P.bSh,SH);limb(hip,bK,bF,13*s*bk,white?'#fff':d.suitD);boot(bK,bF,P.bSh,white?'#fff':d.mainD);
-  const fK=pt(hip,P.fTh,TH),fF=pt(fK,P.fSh,SH);limb(hip,fK,fF,13*s*bk,C('suit'));boot(fK,fF,P.fSh,d.boots?C('boots'):C('main'));
-  // torso
-  const dx=neck.x-hip.x,dy=neck.y-hip.y,len=Math.hypot(dx,dy)||1,px=-dy/len,py=dx/len,cw=17*s*bk,ww=12*s*bk;
-  const tg=ctx.createLinearGradient(sh.x+px*cw*1.15,sh.y+py*cw*1.15,sh.x-px*cw*1.15,sh.y-py*cw*1.15);
-  tg.addColorStop(0,white?'#ffffff':shade(C('suit'),1.28));tg.addColorStop(.45,C('suit'));tg.addColorStop(1,white?'#ffffff':shade(C('suit'),.58));
-  ctx.fillStyle=tg;ctx.strokeStyle=OUT;ctx.lineWidth=3;ctx.beginPath();
-  ctx.moveTo(hip.x+px*ww,hip.y+py*ww);ctx.lineTo(sh.x+px*cw,sh.y+py*cw);ctx.lineTo(sh.x-px*cw,sh.y-py*cw);ctx.lineTo(hip.x-px*ww,hip.y-py*ww);ctx.closePath();ctx.fill();ctx.stroke();
+  // back arm & legs (thicker at hip and shoulder, tapering to wrist and ankle)
+  const bE=pt(sh,P.bUA,UA),bH=pt(bE,P.bFA,FA);
+  limb(sh,bE,bH,7.9*s*bk,5.4*s*bk,4.3*s*bk,white?'#fff':shade(armCol,.72));
+  fist(bH,7.2*s*bk,white?'#fff':d.mainD);
+  const bK=pt(hip,P.bTh,TH),bF=pt(bK,P.bSh,SH);
+  limb(hip,bK,bF,8.8*s*bk,6.4*s*bk,4.8*s*bk,white?'#fff':shade(legCol,.74));
+  boot(bF,P.bSh,white?'#fff':d.mainD);
+  const fK=pt(hip,P.fTh,TH),fF=pt(fK,P.fSh,SH);
+  limb(hip,fK,fF,9*s*bk,6.6*s*bk,4.9*s*bk,legCol);
+  boot(fF,P.fSh,d.boots?C('boots'):C('main'));
+  // deltoid caps
+  const capG=(p,r,col)=>{const g=ctx.createRadialGradient(p.x-r*.4,p.y-r*.5,r*.12,p.x,p.y,r);
+    g.addColorStop(0,lit(col));g.addColorStop(.68,mid(col));g.addColorStop(1,dim(col));return g};
+  ctx.fillStyle=capG(sh,8.2*s*bk,armCol);ctx.beginPath();ctx.arc(sh.x,sh.y,8.2*s*bk,0,7);ctx.fill();
+  // torso: chest and lats swell, waist tucks in, trapezius rolls into the neck
+  const dx=neck.x-hip.x,dy=neck.y-hip.y,len=Math.hypot(dx,dy)||1,px=-dy/len,py=dx/len,cw=17.5*s*bk,ww=12*s*bk;
+  const toA={x:hip.x+px*ww,y:hip.y+py*ww},toB={x:hip.x-px*ww,y:hip.y-py*ww},swA={x:sh.x+px*cw,y:sh.y+py*cw},swB={x:sh.x-px*cw,y:sh.y-py*cw};
+  ctx.beginPath();ctx.moveTo(toA.x,toA.y);
+  ctx.quadraticCurveTo(hip.x+px*ww*.94,lerp(hip.y,sh.y,.24),lerp(hip.x,sh.x,.4)+px*lerp(ww,cw,.6),lerp(hip.y,sh.y,.46)+py*lerp(ww,cw,.6));
+  ctx.quadraticCurveTo(sh.x+px*cw*.98,lerp(sh.y,hip.y,.7),swA.x,swA.y);
+  ctx.quadraticCurveTo(neck.x+px*cw*.74,neck.y+3*s,neck.x+px*cw*.3,neck.y-3*s);
+  ctx.quadraticCurveTo(neck.x-px*cw*.3,neck.y-3*s,neck.x-px*cw*.74,neck.y+3*s);
+  ctx.quadraticCurveTo(sh.x-px*cw*.98,lerp(sh.y,hip.y,.7),swB.x,swB.y);
+  ctx.quadraticCurveTo(lerp(hip.x,sh.x,.4)-px*lerp(ww,cw,.6),lerp(hip.y,sh.y,.46)-py*lerp(ww,cw,.6),toB.x,toB.y);
+  ctx.quadraticCurveTo(hip.x-px*ww*.94,lerp(hip.y,sh.y,.24),toA.x,toA.y);
+  ctx.closePath();ctx.fillStyle=tubeG(hip,sh,ww,cw,C('suit'));ctx.fill();
+  ctx.strokeStyle=OUT;ctx.lineWidth=3;ctx.stroke();
   // upper-chest panel (costume colour blocking)
   if(d.chest&&!white){const t0=d.ct0??.44,t1=.99;ctx.save();ctx.beginPath();
     ctx.moveTo(lerp(hip.x,sh.x,t0)+px*lerp(ww,cw,t0),lerp(hip.y,sh.y,t0)+py*lerp(ww,cw,t0));
@@ -1609,12 +1641,21 @@ function drawFighter(f,opt){
     ctx.lineTo(lerp(hip.x,sh.x,t0)-px*lerp(ww,cw,t0),lerp(hip.y,sh.y,t0)-py*lerp(ww,cw,t0));ctx.closePath();
     const cg=ctx.createLinearGradient(sh.x+px*cw,sh.y+py*cw,sh.x-px*cw,sh.y-py*cw);
     cg.addColorStop(0,shade(d.chest,1.2));cg.addColorStop(1,shade(d.chest,.68));ctx.fillStyle=cg;ctx.fill();ctx.restore()}
+  // pectoral and abdominal definition
+  if(!white){const p0={x:lerp(hip.x,neck.x,.74),y:lerp(hip.y,neck.y,.74)};
+    ctx.save();ctx.strokeStyle='rgba(0,0,0,.17)';ctx.lineWidth=2.4*s;
+    ctx.beginPath();ctx.moveTo(p0.x-px*cw*.82,p0.y-py*cw*.82);ctx.quadraticCurveTo(p0.x,p0.y-5*s,p0.x+px*cw*.82,p0.y+py*cw*.82);ctx.stroke();
+    const p1={x:lerp(hip.x,neck.x,.66),y:lerp(hip.y,neck.y,.66)};
+    ctx.lineWidth=1.8*s;ctx.strokeStyle='rgba(0,0,0,.12)';ctx.beginPath();ctx.moveTo(p1.x,p1.y-px*cw*.74);ctx.quadraticCurveTo(p1.x+fc*4*s,p1.y,p1.x,p1.y+px*cw*.74);ctx.stroke();
+    const ab={x:lerp(hip.x,neck.x,.34),y:lerp(hip.y,neck.y,.34)};
+    for(let i=-1;i<2;i++){const ay=ab.y+i*9*s;ctx.beginPath();ctx.moveTo(ab.x-px*ww*.5,ay-py*ww*.5);ctx.quadraticCurveTo(ab.x,ay+2.4*s,ab.x+px*ww*.5,ay+py*ww*.5);ctx.stroke()}
+    ctx.restore()}
   // torn shorts / trunks on the hips
   if(d.shorts&&!white){ctx.save();ctx.fillStyle=shade(d.shorts,.92);ctx.strokeStyle=OUT;ctx.lineWidth=2.5;ctx.beginPath();
     ctx.moveTo(hip.x+px*ww*1.16,hip.y+py*ww*1.16);ctx.lineTo(hip.x-px*ww*1.16,hip.y-py*ww*1.16);
     ctx.lineTo(hip.x-px*ww*1.16,hip.y-py*ww*1.16-16*s);ctx.lineTo(hip.x+px*ww*1.16,hip.y+py*ww*1.16-16*s);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore()}
   const bl={x:lerp(hip.x,neck.x,.12),y:lerp(hip.y,neck.y,.12)};ctx.strokeStyle=C('accent');ctx.lineWidth=5*s;ctx.beginPath();ctx.moveTo(bl.x+px*ww*1.05,bl.y+py*ww*1.05);ctx.lineTo(bl.x-px*ww*1.05,bl.y-py*ww*1.05);ctx.stroke();
-  if(d.id==='bulwark'){dot({x:sh.x-fc*2,y:sh.y},12*s,C('main'))}
+  if(d.id==='bulwark'){ctx.fillStyle=C('main');ctx.strokeStyle=OUT;ctx.lineWidth=2.4;ctx.beginPath();ctx.arc(sh.x-fc*2,sh.y,12*s,0,7);ctx.fill();ctx.stroke()}
   if(!white&&d.bolts){ctx.save();ctx.strokeStyle=d.main;ctx.lineWidth=2.8;ctx.lineCap='round';ctx.globalAlpha=.95;
     for(const o of[[-.05,-.55],[.35,-.35]]){const ax=lerp(hip.x,neck.x,.45+o[0]),ay=lerp(hip.y,neck.y,.45+o[1]);
       ctx.beginPath();ctx.moveTo(ax-px*5*s,ay-py*5*s);ctx.lineTo(ax+px*3*s+fc*2*s,ay+py*3*s-6*s);ctx.lineTo(ax-px*2*s,ay-py*2*s-4*s);ctx.lineTo(ax+px*5*s,ay+py*5*s-12*s);ctx.stroke()}
@@ -1623,11 +1664,17 @@ function drawFighter(f,opt){
     ctx.beginPath();ctx.moveTo(c1.x-px*cw*.9,c1.y-py*cw*.9);ctx.quadraticCurveTo(c1.x,c1.y-3*s,c1.x+px*cw*.9,c1.y+py*cw*.9);ctx.stroke();
     ctx.beginPath();ctx.moveTo(c1.x-px*cw*.45,c1.y-py*cw*.45-9*s);ctx.quadraticCurveTo(c1.x,c1.y-12*s,c1.x+px*cw*.45,c1.y+py*cw*.45-9*s);ctx.stroke();ctx.restore()}
   ctx.save();const ch={x:lerp(hip.x,neck.x,.6),y:lerp(hip.y,neck.y,.6)};ctx.translate(ch.x,ch.y);ctx.scale(fc*s,s);ctx.rotate(P.lean);drawEmblem(d.emblem,white?'#fff':d.accent,d);ctx.restore();
-  // head
+  // neck, then head
+  const neckCol=white?'#ffffff':(d.bare?d.mask:d.suit);
+  ctx.fillStyle=OUT;segPath({x:neck.x-fc*1*s,y:neck.y+3*s},{x:hd.x,y:hd.y+7*s},6.6*s*bk+2.2,5.6*s*bk+2.2,0);ctx.fill();
+  ctx.fillStyle=neckCol;segPath({x:neck.x-fc*1*s,y:neck.y+3*s},{x:hd.x,y:hd.y+7*s},6.6*s*bk,5.6*s*bk,0);ctx.fill();
+  if(!white){ctx.fillStyle='rgba(0,0,0,.16)';ctx.beginPath();ctx.ellipse(hd.x,hd.y+7*s,6.4*s*bk,2.6*s*bk,0,0,7);ctx.fill()}
   ctx.save();ctx.translate(hd.x,hd.y);ctx.scale(fc*s,s);ctx.rotate(P.lean+P.head);drawHead(d,white,f.anim,fc);
   ctx.restore();
   // front arm
-  const fE=pt(sh,P.fUA,UA),fH=pt(fE,P.fFA,FA);limb(sh,fE,fH,10*s*bk,C('suit'));dot(fH,7.5*s*bk,d.gloves?C('gloves'):C('main'));
+  const fE=pt(sh,P.fUA,UA),fH=pt(fE,P.fFA,FA);
+  limb(sh,fE,fH,8.3*s*bk,5.6*s*bk,4.4*s*bk,armCol);
+  fist(fH,7.5*s*bk,d.gloves?C('gloves'):C('main'));
   if(f.frozen>0||f.iced>0){const k=f.iced>0?f.iced:1,bx=x-46*s*k,by=y-170*s*k,bw=92*s*k,bh=172*s*k;ctx.fillStyle='rgba(170,230,255,.42)';ctx.strokeStyle='rgba(235,250,255,.9)';ctx.lineWidth=2;
     ctx.beginPath();ctx.moveTo(bx+8,by);ctx.lineTo(bx+bw,by+10);ctx.lineTo(bx+bw-4,by+bh);ctx.lineTo(bx,by+bh-6);ctx.closePath();ctx.fill();ctx.stroke();
     ctx.strokeStyle='rgba(255,255,255,.7)';ctx.beginPath();ctx.moveTo(bx+14,by+16);ctx.lineTo(bx+30,by+60);ctx.moveTo(bx+bw-18,by+30);ctx.lineTo(bx+bw-26,by+50);ctx.stroke()}
@@ -1939,7 +1986,7 @@ function drawSelect(){dim(.66);const S=G.sel;txt('CHOOSE YOUR HERO',W/2,34,38,'#
     const x=W/2-(rowCount*cw+(rowCount-1)*gx)/2+col*(cw+gx),y=y0+row*(chh+gy);
     ctx.fillStyle='#14102e';ctx.fillRect(x,y,cw,chh);
     ctx.save();ctx.beginPath();ctx.rect(x,y,cw,chh);ctx.clip();const bg=ctx.createLinearGradient(0,y,0,y+chh);bg.addColorStop(0,shade(d.accent,.35));bg.addColorStop(1,'#14102e');ctx.fillStyle=bg;ctx.fillRect(x,y,cw,chh);
-    drawFighter({def:d,x:x+cw/2,y:y+chh+18,facing:1,state:'idle',anim:G.t+i*20,t:0,vx:0,vy:0,onGround:true,flash:0,frozen:0,iced:0},{scale:.62});ctx.restore();
+    drawFighter({def:d,x:x+cw/2,y:y+chh+18,facing:1,state:'idle',anim:G.t+i*20,t:0,vx:0,vy:0,onGround:true,flash:0,frozen:0,iced:0},{scale:.62*Math.min(1,1.16/Math.max(1,d.scale))});ctx.restore();
     ctx.save();const words=d.name.split(' ');let fs=15,two=false,w15=0;
     ctx.font='15px '+FD;w15=ctx.measureText(d.name).width;
     if(w15>cw-8){ctx.font='13px '+FD;const w13=ctx.measureText(d.name).width;fs=13;
